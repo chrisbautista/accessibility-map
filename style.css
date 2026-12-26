@@ -235,6 +235,7 @@ main { max-width: 62rem; margin: 0 auto; }
   background: var(--surface);
   border: 1px solid var(--rule);
   padding: 1rem 1.1rem 1.2rem;
+  overflow-wrap: anywhere; /* evidence can hold long URLs; let them break */
 }
 .panel:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 .panel .empty { color: var(--ink-2); font-size: .92rem; margin: 0; }
@@ -346,7 +347,9 @@ main { max-width: 62rem; margin: 0 auto; }
   font-size: .88rem;
   color: var(--ink-2);
 }
-.scroller { overflow-x: auto; }
+/* position: relative keeps the links' visually-hidden text (position: absolute)
+   inside the scroller. Without it that text escapes and widens the whole page. */
+.scroller { position: relative; overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; min-width: 40rem; }
 
 th, td {
@@ -412,15 +415,12 @@ footer p { margin: 0 0 .6rem; max-width: 46rem; }
 }
 .repo-link:hover { color: var(--teal-text); }
 
-/* The table's explicit min-width escapes the scroller and sets the *document*
-   width — on a 375px phone the page measured 507px, so the browser scaled the
-   whole thing down to fit and it read as squished into the left. Below the width
-   where 40rem fits, drop the floor and let the table find its own size. */
+/* Below the width where 40rem fits, drop the floor and let the table find its
+   own size, so there is less to scroll sideways. */
 @media (max-width: 44rem) {
   table { min-width: 0; }
-  /* Chips stay on one line — letting them wrap was tried and is not needed to
-     fit; dropping the min-width floor is the whole fix. The table still scrolls
-     inside .scroller, which is the intended behaviour, and keeps its semantics. */
+  /* Chips stay on one line. The table still scrolls inside .scroller, which is
+     the intended behaviour, and keeps its semantics. */
   thead th { white-space: normal; font-size: .6rem; }
   th, td { padding-right: .45rem; font-size: .82rem; }
   td.num { font-size: .68rem; }
