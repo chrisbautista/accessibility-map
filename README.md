@@ -1,6 +1,6 @@
 # Accessibility Legislation Map
 
-Which legislation covers specific area in map. Seeded from the CPACC Content Outline, Domain III. **Not legal advice**, and coverage is partial by design.
+An interactive map for finding which accessibility laws apply where. **Not legal advice**, and coverage is partial by design.
 
 ## Running it
 
@@ -34,7 +34,7 @@ Then open `http://localhost:8731`. - Hard-refresh after each deploy; Pages cache
 }
 ```
 
-- `source` is `cpacc-outline` (transcribed, unchecked) or `primary` (checked against the statute or ratification record, and then `sourceUrl` is required).
+- `source` is `cpacc-outline` (transcribed from the seed list, Domain III of the CPACC Content Outline, and unchecked) or `primary` (checked against the statute or ratification record, and then `sourceUrl` is required).
 - `verifiedOn` is when **this tool** last checked the claim .
 - `shape` is an ISO 3166-1 numeric key into `geometry.json`. 
 - `note` is optional prose shown in the panel, for outlines that surprise people — France carries one because its shape reaches into South America (French Guiana is one of its departments).
@@ -45,9 +45,9 @@ Then open `http://localhost:8731`. - Hard-refresh after each deploy; Pages cache
 
 The SVG map is derived from [Natural Earth](https://www.naturalearthdata.com/) 1:110m (public domain) via [world-atlas](https://github.com/topojson/world-atlas). 
 
-## Deliberate omissions from the CPACC seed list
+## Deliberate omissions from the seed list
 
-The outline names instruments but does not assert which countries they bind. 
+The seed list names instruments but does not assert which countries they bind. 
 
 - **United States → CRPD.** The US signed the CRPD but the Senate did not ratify it, so it is not recorded as applying.
 - **United Kingdom → EU Charter of Fundamental Rights.** The Charter does not form part of UK domestic law after the Brexit transition period.

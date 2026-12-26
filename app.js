@@ -327,7 +327,7 @@ function sourceChip(a) {
   }
   const span = document.createElement("span");
   span.className = "chip source outline";
-  span.textContent = a.source === "primary" ? "verified" : "per CPACC outline";
+  span.textContent = a.source === "primary" ? "verified" : "not yet checked";
   return span;
 }
 
